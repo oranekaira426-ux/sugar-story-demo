@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Sugar Story | Home bakery</title>
+<meta name="description" content="The Sugar Story is a fictional home bakery concept featuring handcrafted cakes, cupcakes, cookies, a photo gallery, and WhatsApp enquiry buttons.">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Sugar Story | Home bakery">
+<meta property="og:description" content="A portfolio demo for a fictional home bakery, with handcrafted treats, a menu, and a photo gallery.">
+<meta name="theme-color" content="#FFF9F1">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#FFF9F1;--beige:#EADBC8;--choc:#604332;--mocha:#96745B;--blush:#F5DDE0;--white:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:var(--cream);color:var(--choc);font:400 16px/1.65 'Nunito Sans',system-ui,sans-serif}
+h1,h2,h3,.logo{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.15}
+h1{font-size:clamp(2.4rem,9vw,4.4rem)}
+h2{font-size:clamp(1.8rem,6vw,2.6rem);text-align:center;margin-bottom:28px}
+img{display:block;width:100%;object-fit:cover;background:var(--blush)}
+a{color:inherit}
+.wrap{max-width:1080px;margin:auto;padding-inline:20px}
+section{padding:68px 0}
+.bar{background:var(--blush);text-align:center;padding:8px 12px;font-size:.9rem}
+header{position:sticky;top:0;z-index:5;background:var(--cream);border-bottom:1px solid var(--beige)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
+.logo{font-size:1.4rem;text-decoration:none}
+#menuBtn{background:none;border:1px solid var(--beige);border-radius:12px;width:46px;height:44px;font-size:1.4rem;color:var(--choc);cursor:pointer}
+#links{display:none;position:absolute;left:0;right:0;top:100%;background:var(--cream);padding:12px 20px 20px;border-bottom:1px solid var(--beige)}
+#links.open{display:grid;gap:4px}
+#links a:not(.btn){text-decoration:none;padding:10px 0}
+.btn{display:inline-block;border:1.5px solid var(--choc);background:var(--choc);color:var(--white);border-radius:40px;padding:11px 22px;font:700 .95rem 'Nunito Sans',sans-serif;text-decoration:none;text-align:center;cursor:pointer;transition:.2s}
+.btn.alt{background:transparent;color:var(--choc)}
+.btn:hover{background:var(--mocha);border-color:var(--mocha);color:var(--white);transform:translateY(-2px)}
+.btn:active{transform:scale(.96)}
+:focus-visible{outline:3px solid var(--mocha);outline-offset:3px}
+.hero{display:grid;gap:36px;padding-top:44px;text-align:center;align-items:center}
+.hero p{font-size:1.15rem;margin:18px 0 26px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.arch{aspect-ratio:4/5;max-width:420px;margin:auto;border-radius:999px 999px 24px 24px;border:10px solid var(--white);box-shadow:0 20px 45px #60433226}
+.story{background:var(--blush);text-align:center}
+.story p{max-width:600px;margin:auto;font-size:1.1rem}
+.filters{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:28px}
+.filters .btn[aria-pressed=true]{background:var(--blush);color:var(--choc);box-shadow:0 0 0 3px var(--choc)}
+.grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--white);border-radius:24px;overflow:hidden;box-shadow:0 10px 28px #6043321a;display:flex;flex-direction:column}
+.card[hidden]{display:none}
+.card img{aspect-ratio:4/3}
+.card div{padding:18px;display:grid;gap:10px}
+.price{font-weight:700;font-size:1.15rem}
+.note{text-align:center;font-size:.85rem;margin-top:20px}
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.gallery button{border:0;background:none;cursor:zoom-in;border-radius:18px;overflow:hidden}
+.gallery img{aspect-ratio:1}
+.why{background:var(--beige)}
+.three{display:grid;gap:16px;text-align:center}
+.three div{background:var(--cream);border-radius:120px 120px 20px 20px;padding:30px 18px}
+.three span{font-size:2rem;display:block}
+.faq{max-width:700px}
+.faq h3{border-bottom:1px solid var(--beige)}
+.faq h3 button{width:100%;display:flex;justify-content:space-between;gap:12px;text-align:left;background:none;border:0;padding:18px 0;font:600 1.1rem Fraunces,serif;color:var(--choc);cursor:pointer}
+.ans{display:grid;grid-template-rows:0fr;visibility:hidden;transition:.35s}
+.ans>div{overflow:hidden}
+.ans p{padding:12px 0}
+.open-q+.ans{grid-template-rows:1fr;visibility:visible}
+.contact{text-align:center;background:var(--white)}
+.contact ul{list-style:none;margin:22px 0}
+footer{background:var(--choc);color:var(--cream);text-align:center;padding:34px 20px}
+footer small{display:block;margin-top:8px;opacity:.85}
+dialog{margin:auto;border:0;background:none;max-width:min(92vw,700px);width:100%;text-align:right}
+dialog::backdrop{background:#2b1b12e6}
+dialog img{max-height:75vh;object-fit:contain;background:none;margin-top:10px}
+@media(min-width:860px){
+#menuBtn{display:none}
+#links{display:flex;position:static;align-items:center;gap:26px;padding:0;border:0}
+.hero{grid-template-columns:1.1fr .9fr;text-align:left}
+.btns.left{justify-content:flex-start}
+.gallery{grid-template-columns:repeat(3,1fr)}
+.three{grid-template-columns:repeat(3,1fr)}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* ---------- Premium polish ---------- */
+body{overflow-x:hidden}
+header{background:#FFF9F1f2;transition:box-shadow .3s}
+header.scrolled{box-shadow:0 8px 24px #60433220}
+.logo{font-size:1.5rem}
+#links a:not(.btn):hover{color:var(--mocha);text-decoration:underline;text-underline-offset:6px}
+.btn{min-height:46px;box-shadow:0 6px 16px #60433226}
+.heroband{background:radial-gradient(circle at 85% 20%,var(--blush),transparent 55%),linear-gradient(var(--cream),#f6ebdd)}
+.hero{padding-bottom:80px}
+h1{letter-spacing:-.02em;text-wrap:balance}
+.frame{position:relative;width:100%;max-width:420px;margin:auto}
+.frame .arch{width:100%;outline:1.5px solid var(--mocha);outline-offset:10px}
+.tag{position:absolute;left:-4px;bottom:-22px;background:var(--white);border-radius:18px;padding:12px 18px;text-align:left;box-shadow:0 12px 30px #60433233;font:600 1rem/1.4 Fraunces,serif}
+.tag small{display:block;font:400 .8rem 'Nunito Sans',sans-serif}
+.card{transition:transform .3s,box-shadow .3s}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 36px #60433233}
+.card picture{display:block;overflow:hidden}
+.card img{transition:transform .5s}
+.card:hover img{transform:scale(1.06)}
+.card>div{flex:1;grid-template-rows:1fr auto auto;text-align:center}
+.card:not([hidden]){animation:pop .4s ease}
+@keyframes pop{from{opacity:0;transform:scale(.96)}}
+.filters{gap:6px}
+.filters .btn{box-shadow:none;border-color:var(--beige);background:var(--white);padding:10px 18px;transition:.3s}
+.filters .btn[aria-pressed=true]{background:var(--choc);border-color:var(--choc);color:var(--white);box-shadow:0 8px 18px #60433240}
+.gallery button{box-shadow:0 8px 20px #6043321f}
+.gallery img{transition:transform .5s}
+.gallery button:hover img{transform:scale(1.08)}
+dialog[open]{animation:pop .3s ease}
+.lbnav{display:flex;justify-content:center;gap:12px;margin-top:12px}
+dialog .btn{background:var(--cream);color:var(--choc);border-color:var(--cream)}
+.faq h3{background:var(--white);border:1px solid var(--beige);border-radius:18px;margin-top:12px}
+.faq h3 button{padding:18px 20px;align-items:center}
+.faq h3 span{flex:none;width:30px;height:30px;border-radius:50%;background:var(--blush);display:grid;place-items:center;transition:transform .35s}
+.faq .open-q span{transform:rotate(45deg)}
+.ans p{padding:12px 20px}
+.contact{background:linear-gradient(var(--blush),var(--cream))}
+.contact ul{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:28px 0 0}
+.contact li{background:var(--white);border-radius:18px;padding:18px;overflow-wrap:anywhere;box-shadow:0 8px 20px #60433217}
+.js .reveal{opacity:0;transform:translateY(18px);transition:.6s ease}
+.js .reveal.in{opacity:1;transform:none}
+@media(max-width:480px){.btns .btn{width:100%}.gallery{gap:8px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.js .reveal{opacity:1;transform:none}}
+
+/* ---------- Final pass ---------- */
+.heroband{background:radial-gradient(circle at 80% 30%,#96745B,transparent 60%),var(--choc);color:var(--cream)}
+.hero{padding-top:52px}
+h1{font-size:clamp(2.7rem,11vw,5rem);font-weight:500;line-height:1.08}
+h2{letter-spacing:-.01em;text-wrap:balance}
+.hero .btn{background:var(--blush);border-color:var(--blush);color:var(--choc);box-shadow:none}
+.hero .btn.alt{background:transparent;border-color:var(--cream);color:var(--cream)}
+.hero .btn:hover{background:var(--cream);border-color:var(--cream);color:var(--choc)}
+.frame .arch{outline-color:var(--blush);border-color:var(--cream)}
+.tag{color:var(--choc)}
+.desc{font-size:.95rem}
+.filters .btn{font-size:.9rem}
+.gallery button{position:relative}
+.gallery button:first-child{grid-column:span 2;grid-row:span 2}
+.gallery button img{height:100%}
+.features ul{list-style:none;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.features li{background:var(--white);border:1px solid var(--beige);border-radius:14px;padding:14px 18px}
+.features p{text-align:center;margin-top:20px}
+@media(max-width:859px){
+.gallery button:last-child{grid-column:span 2}
+.gallery button:last-child img{aspect-ratio:2/1}
+#links.open{max-height:calc(100vh - 110px);overflow-y:auto;box-shadow:0 20px 30px #60433233}
+#links a:not(.btn){font-size:1.1rem;border-bottom:1px solid var(--beige)}
+#links .btn{margin-top:10px}
+}
+
+.disclaimer{display:inline-block;margin-top:22px;border:1px solid #F5DDE099;border-radius:30px;padding:7px 16px;font-size:.85rem!important;line-height:1.4}
+.hero p.disclaimer{margin:22px 0 0}
+.frame .tag{animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+#demo{max-width:min(90vw,360px);background:var(--cream);color:var(--choc);border:2px solid var(--blush);border-radius:28px;padding:28px 22px;text-align:center}
+#demo h2{font-size:1.5rem;margin:6px 0 10px}
+#demo p{margin-bottom:18px}
+@media(max-width:859px){
+.hero{padding-top:30px;gap:40px}
+.hero .frame{order:-1;max-width:300px}
+.frame .arch{aspect-ratio:1;border-width:7px}
+.hero h1{font-size:clamp(2.2rem,10vw,3.4rem)}
+}
+</style>
+</head>
+<body>
+<div class="bar">Freshly baked happiness, made with love ♡</div>
+<header>
+<nav class="wrap" aria-label="Main">
+<a class="logo" href="#home">The Sugar Story</a>
+<button id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="links">☰</button>
+<div id="links">
+<a href="#home">Home</a><a href="#story">Our Story</a><a href="#menu">Menu</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a>
+<a class="btn" data-wa>Order on WhatsApp</a>
+</div>
+</nav>
+</header>
+<main>
+<div class="heroband">
+<section id="home" class="wrap hero">
+<div>
+<h1 lang="hi-Latn">Har bite mein thodi si khushi.</h1>
+<p>Freshly baked treats, handcrafted with love.</p>
+<div class="btns left"><a class="btn" href="#menu">Explore Our Menu</a><a class="btn alt" data-wa>Order on WhatsApp</a></div>
+<p class="disclaimer">A fictional bakery concept, created for portfolio demonstration.</p>
+</div>
+<div class="frame">
+<img class="arch" data-id="1578985545062-69928b1d9587" data-w="800" alt="Chocolate cake">
+<div class="tag">Chocolate Truffle Cake<small>Demo price ₹699</small></div>
+</div>
+</section>
+</div>
+
+<section id="story" class="story"><div class="wrap">
+<h2>Our Story</h2>
+<p>The Sugar Story ek chhoti si home kitchen se shuru hui, jahan baking sirf kaam nahi, pyaar hai. Hum cakes, cupcakes aur cookies chhote batches mein banate hain, taaki har order mein ghar wali warmth mile. Birthday ho ya bas meetha khaane ka mann, hum aapki khushi mein thodi si sweetness add karte hain.</p>
+</div></section>
+
+<!-- REPLACE FOR A REAL CLIENT: bakery name, story, products, prices, photos and FAQ answers -->
+<section id="menu" class="wrap">
+<h2>Our Menu</h2>
+<div class="filters" role="group" aria-label="Filter treats">
+<button class="btn alt" data-f="all" aria-pressed="true">🍰 All Treats</button>
+<button class="btn alt" data-f="cake" aria-pressed="false">🎂 Cakes</button>
+<button class="btn alt" data-f="small" aria-pressed="false">🧁 Cupcakes &amp; Cookies</button>
+</div>
+<div class="grid" id="cards"></div>
+<p class="note">Demo prices for portfolio presentation only.</p>
+</section>
+
+<section id="gallery" class="wrap">
+<h2>Sweet Moments</h2>
+<div class="gallery" id="shots"></div>
+</section>
+
+<section class="why"><div class="wrap">
+<h2>Why Choose Us</h2>
+<div class="three">
+<div><span aria-hidden="true">🥣</span><h3>Freshly Made</h3><p>Baked to order in small batches.</p></div>
+<div><span aria-hidden="true">🤎</span><h3>Made with Love</h3><p>Home-kitchen care in every bite.</p></div>
+<div><span aria-hidden="true">🎀</span><h3>Beautifully Presented</h3><p>Packed to look gift-ready.</p></div>
+</div></div></section>
+
+<section class="wrap faq">
+<h2>Questions, answered</h2>
+<h3><button aria-expanded="false">Do you take customised cake orders?<span aria-hidden="true">+</span></button></h3>
+<div class="ans"><div><p>Yes. Share your theme, flavour, size and date on WhatsApp, and we’ll confirm what’s possible.</p></div></div>
+<h3><button aria-expanded="false">How can I place an order?<span aria-hidden="true">+</span></button></h3>
+<div class="ans"><div><p>Tap any WhatsApp or Enquire button and send us your choice, quantity and date.</p></div></div>
+<h3><button aria-expanded="false">How much advance notice is needed?<span aria-hidden="true">+</span></button></h3>
+<div class="ans"><div><p>Usually 1–2 days for regular treats and 3–5 days for custom cakes.</p></div></div>
+</section>
+
+<section id="contact" class="contact"><div class="wrap">
+<h2>Say hello</h2>
+<a class="btn" data-wa>Enquire on WhatsApp</a>
+<!-- REPLACE FOR A REAL CLIENT: all four demo details below -->
+<ul>
+<li>📞 <b>Phone</b><br>+91 00000 00000 (demo)</li>
+<li>✉️ <b>Email</b><br>hello@example.com (demo)</li>
+<li>📸 <b>Instagram</b><br>sugarstory.demo (not a live account)</li>
+<li>📍 <b>Location</b><br>Demo Lane, Your City</li>
+</ul>
+</div></section>
+<section class="wrap features" aria-labelledby="feat">
+<h2 id="feat">What this starter website includes</h2>
+<ul>
+<li>One-page, mobile-first design</li>
+<li>Menu with category filters</li>
+<li>Photo gallery with lightbox</li>
+<li>WhatsApp enquiry buttons</li>
+<li>FAQ and contact sections</li>
+<li>Single HTML file, no backend</li>
+</ul>
+<p>₹1,499 Starter Website package by apexOrane Studio. Online ordering and payments are not included.</p>
+</section>
+<footer>The Sugar Story – Har bite mein thodi si khushi.<small>Concept website designed by apexOrane Studio.</small></footer>
+
+<dialog id="demo" aria-labelledby="demoTitle">
+<div style="font-size:2.6rem" aria-hidden="true">🧁</div>
+<h2 id="demoTitle">Just a sweet demo!</h2>
+<p id="demoText"></p>
+<button class="btn" id="demoClose">Okay, got it</button>
+</dialog>
+
+<dialog id="box" aria-label="Enlarged photo">
+<button class="btn" id="close">Close ✕</button>
+<img id="big" alt="">
+<div class="lbnav"><button class="btn" id="prev">‹ Previous</button><button class="btn" id="next">Next ›</button></div>
+</dialog>
+
+<script>
+// REPLACE FOR A REAL CLIENT: add their number (country code + digits, no spaces).
+// While empty, WhatsApp buttons show the demo popup instead of opening WhatsApp.
+const WHATSAPP_NUMBER = "";
+
+const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
+const url = (id,w) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&q=75&w=${w}`;
+const fallback = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><rect width="400" height="400" fill="#F5DDE0"/><text x="200" y="230" font-size="90" text-anchor="middle">🧁</text></svg>');
+function load(img,id,w){ img.onerror = () => { img.onerror = null; img.src = fallback }; img.src = url(id,w) }
+
+[["Chocolate Truffle Cake",699,"cake","1578985545062-69928b1d9587","Rich chocolate sponge with silky truffle."],
+ ["Strawberry Cupcakes",299,"small","1614707267537-b85aaf00c4b7","Soft cupcakes with strawberry frosting."],
+ ["Classic Choco Cookies",199,"small","1499636136210-6f4ee915583e","Crisp edges and chocolatey centres."],
+ ["Vanilla Celebration Cake",799,"cake","1464349095431-e9a21285b5f3","Classic vanilla cake for happy occasions."]
+].forEach(([name,price,cat,id,desc]) => {
+  const c = document.createElement("article");
+  c.className = "card"; c.dataset.cat = cat;
+  c.innerHTML = `<picture><img alt="${name}" loading="lazy" width="600" height="450"></picture><div><h3>${name}</h3><p class="desc">${desc}</p><p class="price">₹${price}</p><a class="btn" data-wa="${name}">Enquire</a></div>`;
+  load(c.querySelector("img"),id,600); $("#cards").append(c);
+});
+
+[["1535141192574-5d4897c12636","Decorated celebration cake"],["1486427944299-d1955d23e34d","Home baking"],["1558961363-fa8fdf82db35","Cookies"],["1488477181946-6428a0291777","Berry dessert"],["1551024601-bec78aea704b","Glazed doughnuts"],["1464349095431-e9a21285b5f3","Birthday cake"]
+].forEach(([id,alt]) => {
+  const b = document.createElement("button");
+  b.setAttribute("aria-label","Enlarge photo: "+alt);
+  b.innerHTML = `<img alt="${alt}" loading="lazy">`;
+  const img = b.firstChild; load(img,id,500);
+  b.onclick = () => { show([...$("#shots").children].indexOf(b)); $("#box").showModal() };
+  $("#shots").append(b);
+});
+
+$$("img[data-id]").forEach(i => load(i,i.dataset.id,i.dataset.w));
+
+$$("[data-wa]").forEach(a => {
+  const item = a.dataset.wa;
+  a.href = "#contact";
+  if(WHATSAPP_NUMBER){
+    const msg = item ? `Hi! I want to enquire about ${item}.` : "Hi! I want to place an order.";
+    a.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+    a.target = "_blank"; a.rel = "noopener";
+    return;
+  }
+  a.setAttribute("role","button");
+  a.addEventListener("click", e => {
+    e.preventDefault();
+    $("#demoText").textContent = `This is a portfolio demo by apexOrane Studio, so no message is sent${item ? " about " + item : ""}. On a real bakery’s website, this button would open WhatsApp.`;
+    $("#demo").showModal();
+  });
+});
+$("#demoClose").onclick = () => $("#demo").close();
+
+const menuBtn = $("#menuBtn");
+function setMenu(open){
+  $("#links").classList.toggle("open",open);
+  menuBtn.setAttribute("aria-expanded",open);
+  menuBtn.setAttribute("aria-label",open?"Close menu":"Open menu");
+  menuBtn.textContent = open ? "✕" : "☰";
+}
+menuBtn.onclick = () => setMenu(!$("#links").classList.contains("open"));
+$$("#links a").forEach(a => a.addEventListener("click",() => setMenu(false)));
+
+$$("[data-f]").forEach(b => b.onclick = () => {
+  $$("[data-f]").forEach(x => x.setAttribute("aria-pressed",x===b));
+  $$(".card").forEach(c => c.hidden = b.dataset.f!=="all" && c.dataset.cat!==b.dataset.f);
+});
+
+$$(".faq h3 button").forEach(b => b.onclick = () => {
+  const open = b.parentElement.classList.toggle("open-q");
+  b.setAttribute("aria-expanded",open);
+  b.lastChild.textContent = open ? "−" : "+";
+});
+
+let current = 0;
+function show(i){
+  const shots = $$("#shots img"); current = (i + shots.length) % shots.length;
+  const img = shots[current];
+  $("#big").src = img.src.replace("w=500","w=1200"); $("#big").alt = img.alt;
+}
+$("#prev").onclick = () => show(current-1);
+$("#next").onclick = () => show(current+1);
+$("#box").addEventListener("keydown", e => { if(e.key==="ArrowLeft") show(current-1); if(e.key==="ArrowRight") show(current+1) });
+
+addEventListener("keydown", e => { if(e.key==="Escape") setMenu(false) });
+addEventListener("scroll", () => $("header").classList.toggle("scrolled", scrollY>10), {passive:true});
+
+// Gentle one-time reveal of section headings and blocks
+if("IntersectionObserver" in window){
+  const seen = new IntersectionObserver(list => list.forEach(x => { if(x.isIntersecting){ x.target.classList.add("in"); seen.unobserve(x.target) } }));
+  document.documentElement.classList.add("js");
+  $$("main h2, .three, .story p").forEach(el => { el.classList.add("reveal"); seen.observe(el) });
+}
+
+$("#close").onclick = () => $("#box").close();
+$("#box").onclick = e => { if(e.target.id==="box") e.target.close() };
+</script>
+</body>
+</html>
